@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>URL Guard - Analizador</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Analizador de URL</h1>
+      <div class="header-actions">
+        <button id="theme-toggle" title="Cambiar tema">Tema</button>
+      </div>
+    </header>
+    <p class="subtitle">Analiza de forma estática posibles patrones de vulnerabilidad sin realizar peticiones externas.</p>
+    <form id="analyze-form">
+      <label for="url">URL a analizar</label>
+      <input id="url" name="url" type="text" placeholder="https://ejemplo.com/?q=%3Cscript%3E..." required />
+      <div class="form-actions">
+        <button type="submit">Analizar</button>
+        <button type="button" id="share-link" title="Compartir enlace con la URL">Compartir enlace</button>
+      </div>
+    </form>
+
+    <div id="result" class="result" hidden>
+      <h2>Resultado del Análisis</h2>
+      <div class="result-url"></div>
+      
+      <div class="risk-container">
+        <div class="risk-label">
+          <span class="risk-level"></span>
+          <span class="risk-score"></span>
+        </div>
+        <div class="risk-bar">
+          <div class="risk-fill"></div>
+        </div>
+      </div>
+      
+      <div class="vulnerabilities-section" hidden>
+        <h3>Factores Detectados</h3>
+        <ul class="result-list"></ul>
+      </div>
+    </div>
+
+    <aside class="history" id="history">
+      <div class="history-header">
+        <h3>Historial</h3>
+        <button id="clear-history" title="Borrar historial">Borrar</button>
+      </div>
+      <ul class="history-list" id="history-list"></ul>
+    </aside>
+
+    <section class="help" aria-label="Cómo funciona">
+      <h2>Cómo funciona</h2>
+      <ol>
+        <li>Pega la dirección (URL) que te hayan enviado.</li>
+        <li>Pulsa <strong>Analizar</strong>.</li>
+        <li>Mira la barra de riesgo: Verde = Seguro, Amarillo = Sospechoso, Rojo = Peligroso.</li>
+      </ol>
+      <h3>Consejos rápidos</h3>
+      <ul>
+        <li>Desconfía si ves palabras como <em>login</em>, <em>verificar</em>, <em>soporte</em> en direcciones raras.</li>
+        <li>Fíjate bien en el nombre: <code>go0gle.com</code> no es <code>google.com</code>.</li>
+        <li>Si la web te pide contraseñas o datos bancarios, confirma primero con la empresa.</li>
+        <li>Usa <strong>Compartir enlace</strong> para enviar esta comprobación a otra persona.</li>
+      </ul>
+      <p class="note">Esta herramienta analiza sin abrir la página. No sustituye al sentido común ni a los antivirus.</p>
+    </section>
+  </div>
+
+  <script src="/main.js"></script>
+</body>
+<noscript>Se requiere JavaScript para usar esta herramienta.</noscript>
+</html>
+
+
